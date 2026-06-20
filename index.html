@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Free AI Studio - No Payment Needed!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Free AI Studio</h1>
+            <p>Generate Images & Videos — 100% FREE, No Payment Ever!</p>
+            <div class="badge">✅ No Sign-up Required</div>
+        </header>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="image">🖼️ Image</button>
+            <button class="tab-btn" data-tab="video">🎬 Video</button>
+        </div>
+
+        <!-- ============ TAB 1: IMAGE GENERATOR ============ -->
+        <div id="imageTab" class="tab-content active">
+            <div class="generator-box">
+                <div class="form-group">
+                    <label for="imagePrompt">🎨 Describe your image</label>
+                    <textarea id="imagePrompt" rows="3" placeholder="Example: A beautiful sunset over a calm ocean">A beautiful sunset over a calm ocean with vibrant colors</textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="imageStyle">🎨 Style</label>
+                        <select id="imageStyle">
+                            <option value="realistic">Realistic</option>
+                            <option value="anime">Anime</option>
+                            <option value="cartoon">Cartoon</option>
+                            <option value="fantasy">Fantasy</option>
+                            <option value="cinematic">Cinematic</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageSize">📐 Size</label>
+                        <select id="imageSize">
+                            <option value="1024">1024x1024 (Square)</option>
+                            <option value="768">768x768 (Small)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="generateImageBtn" class="btn-primary">🎨 Generate Image</button>
+            </div>
+        </div>
+
+        <!-- ============ TAB 2: VIDEO GENERATOR ============ -->
+        <div id="videoTab" class="tab-content">
+            <div class="generator-box">
+                <div class="form-group">
+                    <label for="videoPrompt">📝 Describe your video</label>
+                    <textarea id="videoPrompt" rows="3" placeholder="Example: A futuristic city at night with neon lights">A futuristic city at night with neon lights</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="videoStyle">🎨 Style</label>
+                    <select id="videoStyle">
+                        <option value="realistic">Realistic</option>
+                        <option value="anime">Anime</option>
+                        <option value="cinematic">Cinematic</option>
+                        <option value="fantasy">Fantasy</option>
+                    </select>
+                </div>
+
+                <button id="generateVideoBtn" class="btn-primary">🎬 Generate Video</button>
+                <p class="hint">🎵 Videos generated with ambient sound (free)</p>
+            </div>
+        </div>
+
+        <!-- ============ LOADING ============ -->
+        <div id="loadingIndicator" class="loading" style="display:none;">
+            <div class="spinner"></div>
+            <p id="loadingText">🎨 Generating... Please wait</p>
+            <p class="hint">This is completely free, no payment needed!</p>
+        </div>
+
+        <div id="statusMessage" class="status"></div>
+
+        <!-- Image Results -->
+        <div id="imageResults" class="results-container" style="display:none;">
+            <img id="imageDisplay" src="" alt="Generated Image">
+            <div class="result-actions">
+                <button id="downloadImageBtn" class="btn-secondary">⬇️ Download Image</button>
+                <button id="resetImageBtn" class="btn-secondary">🔄 Generate Another</button>
+            </div>
+        </div>
+
+        <!-- Video Results -->
+        <div id="videoResults" class="results-container" style="display:none;">
+            <video id="videoPlayer" controls></video>
+            <div class="result-actions">
+                <button id="downloadVideoBtn" class="btn-secondary">⬇️ Download Video</button>
+                <button id="resetVideoBtn" class="btn-secondary">🔄 Generate Another</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>💡 Powered by <strong>Pollinations AI</strong> — 100% FREE, No Payment Ever!</p>
+            <p>🎯 No API keys, no sign-up, no limits!</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
